@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro Pessoal</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Controle Financeiro Pessoal</h1>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="content">
+                <section>
+                    <h2>Adicionar Transação</h2>
+                    <form>
+                        <div class="form-group">
+                                <label for="descricao">Descrição:</label>
+                                <input id="descricao" name="descricao" type="text" placeholder="Nome da transação" required>
+                                <p id="erro-descricao">A descrição deve ter no mínimo 3 caracteres!</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="valor">Valor (R$):</label>
+                            <input id="valor" name="valor" type="number" placeholder="0,00" step="0.01" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo">Tipo:</label>
+                            <div class="container-tipos">
+                                <label>
+                                    <input id="radioPadrao" name="tipo" type="radio" value="receita" required checked>
+                                    Receita
+                                </label>
+                                <label>
+                                    <input name="tipo" type="radio" value="despesa" required>
+                                    Despesa
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="categoria">Categoria:</label>
+                            <select id="categoria" required>
+                                <option value="" disabled selected>Selecione uma categoria</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <button type="submit">Adicionar</button>
+                    </form>
+                </section>
+                <section>
+                    <h2>Lista de Transações</h2>
+                    <table cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="mensagem-inicial">
+                                <td>
+                                    <p>Ainda não existem transações na lista!</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="sumario">
+                        <div class="sumario-item">
+                            <h3>Total Receitas</h3>
+                            <p class="valor positive" id="total-receitas">R$ 0</p>
+                        </div>
+                        <div class="sumario-item">
+                            <h3>Total Despesas</h3>
+                            <p class="valor negative" id="total-despesas">R$ 0</p>
+                        </div>
+                        <div class="sumario-item">
+                            <h3>Saldo Atual</h3>
+                            <p class="valor positive" id="saldo-atual">R$ 0</p>
+                        </div>
+                        <div class="sumario-item">
+                            <h3>Transações</h3>
+                            <p class="valor" id="transacoes">0</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
